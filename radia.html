@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Radia - Disaster Alert System</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&display=swap" rel="stylesheet">
+
+<style>
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #000;
+    color: white;
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+  }
+  .sidebar {
+    width: 280px;
+    background: #111;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border-right: 2px solid #222;
+    justify-content: space-between;
+  }
+  .logo { font-family: 'Orbitron', sans-serif; font-size: 44px; font-weight: bold; color: white; margin-bottom: 30px; text-align: center; }
+  .menu button { width: 100%; margin: 10px 0; padding: 12px; font-size: 16px; border: none; border-radius: 8px; cursor: pointer; transition: 0.3s; }
+  .menu button:hover { opacity: 0.85; }
+  .alert-btn { background: #e63946; color: white; }
+  .live-btn { background: #2a9d8f; color: white; }
+  .tips-btn { background: #457b9d; color: white; }
+  .helpline-btn { background: #ffb703; color: black; }
+  .tools-btn { background: #fb8500; color: black; }
+  .about-btn { background: #6c757d; color: white; }
+  .world-btn { background: #00b4d8; color: black; }
+  .bottom-info { text-align: center; font-size: 13px; color: #ccc; margin-top: 20px; line-height: 1.4; }
+  .language-switch { display: flex; justify-content: center; margin-top: 10px; }
+  .language-switch button { margin: 0 5px; padding: 5px 10px; border-radius: 6px; border: none; cursor: pointer; }
+  .language-switch button:hover { opacity: 0.8; }
+  .main { flex: 1; display: flex; flex-direction: column; position: relative; background: repeating-linear-gradient(45deg,#0d0d0d,#0d0d0d 20px,#111 20px,#111 40px); }
+  .overlay { position: absolute; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.6); }
+  .content { position: relative; padding: 40px; z-index: 2; overflow-y: auto; height: 100%; }
+  h1 { font-size: 28px; margin-bottom: 10px; color: #ffcc00; }
+  .status { font-size: 18px; margin-bottom: 20px; color: #00ff99; }
+  .card { background: rgba(255,255,255,0.05); border-radius: 12px; padding: 20px; margin-bottom: 20px; line-height: 1.6; }
+  .card h2 { font-size: 22px; margin-bottom: 10px; color: #ffcc00; }
+  table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+  th, td { padding: 10px; border: 1px solid #444; text-align: left; }
+  th { background: #222; }
+  td { background: #111; }
+  button.tool-btn { margin-right: 10px; margin-top: 10px; }
+</style>
+</head>
+<body>
+
+<div class="sidebar">
+  <div>
+    <div class="logo">RADIA</div>
+    <div class="menu">
+      <button class="alert-btn" onclick="showSection('home')">Home</button>
+      <button class="live-btn" onclick="showSection('alerts')">Live Alerts</button>
+      <button class="tips-btn" onclick="showSection('manual')">Safety Manual</button>
+      <button class="helpline-btn" onclick="showSection('helplines')">Helplines</button>
+      <button class="tools-btn" onclick="showSection('tools')">Emergency Tools</button>
+      <button class="about-btn" onclick="showSection('about')">About</button>
+      <button class="world-btn" onclick="showSection('worldquake')">World’s Biggest Earthquakes</button>
+    </div>
+    <div class="language-switch">
+      <button onclick="switchLanguage('en')">English</button>
+      <button onclick="switchLanguage('hi')">हिन्दी</button>
+    </div>
+  </div>
+  <div class="bottom-info">
+    ADARSH SINGH<br>
+    Class: XC, Roll No: 25<br>
+    Poddar Brio International School, Badlapur, 421503
+  </div>
+</div>
+
+<div class="main">
+  <div class="overlay"></div>
+  <div class="content">
+
+    <div id="home" class="section">
+      <h1 id="home-title">🌍 Disaster Alert System</h1>
+      <div class="status" id="status">Detecting location...</div>
+      <div class="card">
+        <h2 id="home-welcome-title">Welcome to Radia</h2>
+        <p id="home-welcome-text">Radia is a disaster alert prototype providing real-time earthquake updates, detailed safety manuals, emergency tools, and official helplines in India. Stay prepared and stay safe!</p>
+      </div>
+    </div>
+
+    <div id="alerts" class="section" style="display:none;">
+      <h1 id="alerts-title">🌐 Live Earthquake Alerts</h1>
+      <div class="status" id="user-location">Location: fetching...</div>
+      <div class="card">
+        <h2 id="alerts-table-title">Recent Earthquakes (Significant)</h2>
+        <table>
+          <thead>
+            <tr><th>Location</th><th>Magnitude</th><th>Time</th></tr>
+          </thead>
+          <tbody id="quake-table">
+            <tr><td colspan="3">Fetching data...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="manual" class="section" style="display:none;">
+      <h1 id="manual-title">📖 Detailed Safety Manual</h1>
+      <div class="card" style="max-height:80vh; overflow-y:auto;">
+        <h2 id="manual-subtitle">Earthquake Safety Guidelines</h2>
+        <p id="manual-text">
+          <strong>Before an Earthquake:</strong> Secure heavy furniture, identify safe spots, prepare an emergency kit, conduct drills, and know local disaster contacts.<br><br>
+          <strong>During an Earthquake:</strong> Drop, Cover, Hold On, protect head/neck, avoid glass. Outdoors: move to open areas. Driving: stop safely.<br><br>
+          <strong>After an Earthquake:</strong> Check injuries, provide first aid, beware aftershocks, turn off gas/electricity, avoid damaged buildings, communicate via SMS/radio.<br><br>
+          <strong>Floods & Cyclones:</strong> Move to higher ground, avoid flooded roads, follow evacuation.<br><br>
+          <strong>Fire Safety:</strong> Use extinguisher, avoid elevators, evacuate immediately.<br><br>
+          <strong>Community & Recovery:</strong> Assist neighbors, support relief, rebuild safely, mental resilience.<br><br>
+          <strong>Additional Tips:</strong> Verify official info, educate family, emergency communication plan.
+        </p>
+      </div>
+    </div>
+
+    <div id="helplines" class="section" style="display:none;">
+      <h1 id="helplines-title">📞 Emergency Helplines (India)</h1>
+      <div class="card">
+        <h2>National Helplines</h2>
+        <ul>
+          <li>112 → Integrated Emergency Response System</li>
+          <li>100 → Police</li>
+          <li>101 → Fire</li>
+          <li>102 / 108 → Ambulance</li>
+          <li>1078 → NDMA / Disaster Management</li>
+          <li>011‑24363260 → NDRF</li>
+          <li>011‑23438252 / 011‑23438253 → National Emergency Response Center (MHA)</li>
+          <li>1091 → Women Helpline</li>
+          <li>1098 → Child Helpline</li>
+          <li>1363 → Tourist Helpline</li>
+          <li>1800‑11‑6117 → Anti-Poison Control</li>
+        </ul>
+      </div>
+    </div>
+
+    <div id="tools" class="section" style="display:none;">
+      <h1>🚨 Emergency Tools</h1>
+      <div class="card">
+        <button class="tool-btn" onclick="sendSOS()">📱 SOS Message</button>
+        <button class="tool-btn" onclick="playSiren()">🔊 Siren</button>
+        <button class="tool-btn" onclick="flashScreen()">💡 Flashlight</button>
+      </div>
+    </div>
+
+    <div id="about" class="section" style="display:none;">
+      <h1 id="about-title">ℹ️ About Radia</h1>
+      <div class="card">
+        <p id="about-text">
+          Radia is an educational and public safety web application developed to help users stay prepared for natural disasters like earthquakes, floods, cyclones, and fires. The system integrates live earthquake alerts from official sources, comprehensive safety manuals, emergency tools like SOS messaging, siren alarms, and flashlight features. It also provides access to official helplines for quick assistance. Radia leverages geolocation to detect the user’s city and state and presents the most relevant disaster information. The goal is to promote awareness, preparedness, and resilience in students, households, and communities. Designed to be interactive and mobile-friendly, Radia helps users learn, act, and respond efficiently in emergency situations.
+        </p>
+      </div>
+    </div>
+
+    <div id="worldquake" class="section" style="display:none;">
+      <h1>🌎 World’s Biggest Earthquakes</h1>
+      <div class="card">
+        <table>
+          <thead><tr><th>Year</th><th>Location</th><th>Magnitude</th><th>Casualties</th></tr></thead>
+          <tbody>
+            <tr><td>1960</td><td>Valdivia, Chile</td><td>9.5</td><td>~6,000</td></tr>
+            <tr><td>2004</td><td>Indian Ocean (Sumatra)</td><td>9.1</td><td>~230,000</td></tr>
+            <tr><td>2011</td><td>Tohoku, Japan</td><td>9.1</td><td>~20,000</td></tr>
+            <tr><td>1952</td><td>Kamchatka, Russia</td><td>9.0</td><td>~2,000</td></tr>
+            <tr><td>2010</td><td>Chile</td><td>8.8</td><td>~500</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  // Show sections
+  function showSection(id){document.querySelectorAll('.section').forEach(s=>s.style.display='none'); document.getElementById(id).style.display='block';}
+
+  // Language switch
+  const langTexts = {
+    en: {
+      homeTitle:"🌍 Disaster Alert System",
+      homeWelcomeTitle:"Welcome to Radia",
+      homeWelcomeText:"Radia is a disaster alert prototype providing real-time earthquake updates, detailed safety manuals, emergency tools, and official helplines in India. Stay prepared and stay safe!",
+      alertsTitle:"🌐 Live Earthquake Alerts",
+      alertsTableTitle:"Recent Earthquakes (Significant)",
+      manualTitle:"📖 Detailed Safety Manual",
+      manualSubtitle:"Earthquake Safety Guidelines",
+      manualText:`Before an Earthquake: Secure heavy furniture, identify safe spots, prepare an emergency kit, conduct drills, and know local disaster contacts.
+During an Earthquake: Drop, Cover, Hold On, protect head/neck, avoid glass. Outdoors: move to open areas. Driving: stop safely.
+After an Earthquake: Check injuries, provide first aid, beware aftershocks, turn off gas/electricity, avoid damaged buildings, communicate via SMS/radio.
+Floods & Cyclones: Move to higher ground, avoid flooded roads, follow evacuation.
+Fire Safety: Use extinguisher, avoid elevators, evacuate immediately.
+Community & Recovery: Assist neighbors, support relief, rebuild safely, mental resilience.
+Additional Tips: Verify official info, educate family, emergency communication plan.`,
+      helplinesTitle:"📞 Emergency Helplines (India)",
+      aboutTitle:"ℹ️ About Radia",
+      aboutText:"Radia is an educational and public safety web application developed to help users stay prepared for natural disasters like earthquakes, floods, cyclones, and fires. The system integrates live earthquake alerts, comprehensive safety manuals, emergency tools like SOS messaging, siren alarms, and flashlight features. It also provides access to official helplines for quick assistance. Radia leverages geolocation to detect the user’s city and state and presents the most relevant disaster information. The goal is to promote awareness, preparedness, and resilience in students, households, and communities. Designed to be interactive and mobile-friendly, Radia helps users learn, act, and respond efficiently in emergency situations."
+    },
+    hi: {
+      homeTitle:"🌍 आपदा चेतावनी प्रणाली",
+      homeWelcomeTitle:"Radia में आपका स्वागत है",
+      homeWelcomeText:"Radia एक आपदा चेतावनी प्रोटोटाइप है जो वास्तविक समय में भूकंप अपडेट, विस्तृत सुरक्षा मैनुअल, आपातकालीन उपकरण और भारत में आधिकारिक हेल्पलाइन प्रदान करता है। सुरक्षित रहें और सतर्क रहें!",
+      alertsTitle:"🌐 लाइव भूकंप अलर्ट",
+      alertsTableTitle:"हाल के भूकंप (महत्वपूर्ण)",
+      manualTitle:"📖 विस्तृत सुरक्षा मैनुअल",
+      manualSubtitle:"भूकंप सुरक्षा दिशानिर्देश",
+      manualText:`भूकंप से पहले: भारी फर्नीचर सुरक्षित करें, सुरक्षित स्थान पहचानें, आपातकालीन किट तैयार करें, ड्रिल करें और स्थानीय आपदा संपर्क जानें।
+भूकंप के दौरान: गिरें, ढकें, पकड़ें, सिर/गर्दन की सुरक्षा करें, कांच से दूर रहें। बाहर: खुले क्षेत्रों में जाएँ। ड्राइविंग: सुरक्षित रूप से रोकें।
+भूकंप के बाद: चोटें जांचें, प्राथमिक उपचार दें, आफ्टरशॉक से सावधान रहें, गैस/बिजली बंद करें, क्षतिग्रस्त भवनों से दूर रहें, SMS/रेडियो से संपर्क करें।
+बाढ़ और तूफान: ऊँचे स्थान पर जाएँ, बाढ़ वाले रास्तों से बचें, निकासी का पालन करें।
+आग सुरक्षा: आग बुझाने वाला इस्तेमाल करें, लिफ्ट से बचें, तुरंत बाहर निकलें।
+सामुदायिक और पुनर्प्राप्ति: पड़ोसियों की मदद करें, राहत का समर्थन करें, सुरक्षित रूप से पुनर्निर्माण करें, मानसिक लचीलापन।
+अतिरिक्त सुझाव: आधिकारिक जानकारी सत्यापित करें, परिवार को शिक्षित करें, आपातकालीन संचार योजना।`,
+      helplinesTitle:"📞 आपातकालीन हेल्पलाइन (भारत)",
+      aboutTitle:"ℹ️ Radia के बारे में",
+      aboutText:"Radia एक शैक्षिक और सार्वजनिक सुरक्षा वेब एप्लिकेशन है जिसे उपयोगकर्ताओं को भूकंप, बाढ़, तूफान और आग जैसी प्राकृतिक आपदाओं के लिए तैयार रहने में मदद करने के लिए विकसित किया गया है। यह प्रणाली लाइव भूकंप अलर्ट, व्यापक सुरक्षा मैनुअल, SOS संदेश, सायरन अलार्म और फ़्लैशलाइट जैसी आपातकालीन उपकरण प्रदान करती है। यह त्वरित सहायता के लिए आधिकारिक हेल्पलाइन तक भी पहुँच प्रदान करती है। Radia उपयोगकर्ता के शहर और राज्य का पता लगाने के लिए जियोलोकेशन का उपयोग करता है और सबसे प्रासंगिक आपदा जानकारी प्रस्तुत करता है। इसका उद्देश्य छात्रों, परिवारों और समुदायों में जागरूकता, तैयारी और लचीलापन बढ़ाना है। Radia को इंटरैक्टिव और मोबाइल-अनुकूल बनाया गया है, जिससे उपयोगकर्ता प्रभावी ढंग से सीख, कार्य और प्रतिक्रिया कर सकते हैं।"
+    }
+  };
+
+  function switchLanguage(lang){
+    const t = langTexts[lang];
+    document.getElementById('home-title').innerText = t.homeTitle;
+    document.getElementById('home-welcome-title').innerText = t.homeWelcomeTitle;
+    document.getElementById('home-welcome-text').innerText = t.homeWelcomeText;
+    document.getElementById('alerts-title').innerText = t.alertsTitle;
+    document.getElementById('alerts-table-title').innerText = t.alertsTableTitle;
+    document.getElementById('manual-title').innerText = t.manualTitle;
+    document.getElementById('manual-subtitle').innerText = t.manualSubtitle;
+    document.getElementById('manual-text').innerText = t.manualText;
+    document.getElementById('helplines-title').innerText = t.helplinesTitle;
+    document.getElementById('about-title').innerText = t.aboutTitle;
+    document.getElementById('about-text').innerText = t.aboutText;
+  }
+
+  // Geolocation and earthquake functions here (same as previous code)
+  if(navigator.geolocation){
+    navigator.geolocation.getCurrentPosition(async pos=>{
+      let lat=pos.coords.latitude, lon=pos.coords.longitude;
+      let res=await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}`);
+      let data=await res.json();
+      let city=data.address.city || data.address.town || data.address.village || "Unknown";
+      let state=data.address.state || "Unknown";
+      document.getElementById('status').innerText = `Location: ${city}, ${state} | Status: SAFE ✅`;
+      document.getElementById('user-location').innerText = `Location: ${city}, ${state}`;
+    });
+  } else { document.getElementById('status').innerText = "Geolocation not supported."; }
+
+  async function fetchEarthquakes(){
+    try{
+      let url="https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/significant_hour.geojson";
+      let res = await fetch(url);
+      let data = await res.json();
+      let table = document.getElementById('quake-table');
+      table.innerHTML="";
+      if(!data.features.length){ table.innerHTML="<tr><td colspan='3'>No recent significant earthquakes</td></tr>"; return; }
+      data.features.forEach(q=>{
+        let props=q.properties, time=new Date(props.time).toLocaleString();
+        table.innerHTML+=`<tr><td>${props.place}</td><td>${props.mag}</td><td>${time}</td></tr>`;
+      });
+    }catch(e){ console.error(e); document.getElementById('quake-table').innerHTML="<tr><td colspan='3'>Error fetching data</td></tr>"; }
+  }
+  fetchEarthquakes();
+
+  function sendSOS(){ if(navigator.geolocation){ navigator.geolocation.getCurrentPosition(pos=>{let lat=pos.coords.latitude, lon=pos.coords.longitude; alert(`SOS Message Ready!\nSend to emergency contact with your location:\nhttps://www.google.com/maps?q=${lat},${lon}`); }); }else{alert("Geolocation not supported!");} }
+  function playSiren(){ let audio = new Audio('https://actions.google.com/sounds/v1/alarms/alarm_clock.ogg'); audio.loop=true; audio.play(); setTimeout(()=>audio.pause(),10000);}
+  function flashScreen(){ let overlay=document.createElement('div'); overlay.style.position='fixed'; overlay.style.top='0'; overlay.style.left='0'; overlay.style.width='100%'; overlay.style.height='100%'; overlay.style.background='white'; overlay.style.zIndex='9999'; document.body.appendChild(overlay); setTimeout(()=>document.body.removeChild(overlay),3000);}
+</script>
+
+</body>
+</html>
